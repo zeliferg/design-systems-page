@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuego UX — Design System</title>
+    <link rel="stylesheet" href="https://use.typekit.net/cca5aya.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f3eee8;
+            color: #272727;
+            font-family: "pacaembu", sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #f3eee8;
+            max-width: 100%;
+            margin: 0;
+            width: 100%;
+            position: relative;
+            z-index: 100;
+        }
+
+        .nav-wrapper {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .nav-divider {
+            height: 1px;
+            background-color: #3d3d3d;
+            width: 100%;
+        }
+
+        .nav-logo svg {
+            width: 102px;
+            height: 29px;
+        }
+
+        .nav-link {
+            background-color: #ff8f1f;
+            color: #272727;
+            text-decoration: none;
+            padding: 8px 8px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 0;
+            text-transform: uppercase;
+            font-family: "pacaembu", sans-serif;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .nav-link:hover {
+            opacity: 0.9;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 120px 40px;
+            max-width: 100%;
+            margin: 0;
+            width: 100%;
+        }
+
+        .hero-eyebrow {
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #3d3d3d;
+            margin-bottom: 16px;
+            font-weight: 500;
+            font-family: "pacaembu", sans-serif;
+        }
+
+        .hero-title {
+            font-family: "redaction-10", serif;
+            font-size: 75px;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 120px;
+        }
+
+        .hero-divider {
+            height: 1px;
+            background-color: #3d3d3d;
+            margin: 0 0 0 0;
+        }
+
+        /* Cards Row */
+        .cards-container {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            background-color: #f3eee8;
+            padding-top: 24px;
+            padding-bottom: 32px;
+            margin-top: -80px;
+        }
+
+        .cards-row {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 16px;
+            padding: 0;
+            min-height: fit-content;
+        }
+
+        .card {
+            min-width: 320px;
+            min-height: 400px;
+            padding: 32px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            background-color: #e1dcd6;
+            color: #272727;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .cards-row .card:first-child {
+            margin-left: 40px;
+        }
+
+        .cards-row .card:last-child {
+            margin-right: 40px;
+        }
+
+        .card.active {
+            background-color: #272727;
+            color: #f3eee8;
+        }
+
+        .card-number {
+            font-family: "redaction-10", serif;
+            font-size: 14px;
+            color: #3d3d3d;
+            display: block;
+            font-weight: 400;
+            text-align: left;
+            margin: 0;
+        }
+
+        .card.active .card-number {
+            color: #f3eee8;
+        }
+
+        .card-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            gap: 16px;
+        }
+
+        .card-illustration {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+
+        .card.active .card-illustration {
+            opacity: 0.8;
+        }
+
+        .card-illustration svg {
+            width: 80px;
+            height: 80px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .card-title {
+            font-size: 40px;
+            font-weight: 400;
+            font-family: "pacaembu", sans-serif;
+            line-height: 1.1;
+            text-align: center;
+        }
+
+        .card-arrow {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.3s ease;
+            margin: 0 auto;
+        }
+
+        .card-arrow svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .card:hover .card-arrow {
+            transform: rotate(-45deg);
+        }
+
+        /* Content Area */
+        .content-area {
+            max-width: 1440px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 80px 40px;
+            background-color: #f3eee8;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: opacity 0.4s ease, max-height 0.4s ease;
+            display: none;
+        }
+
+        .content-area.active {
+            opacity: 1;
+            max-height: 2000px;
+            display: block;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Colors Content */
+        .colors-content {
+            padding: 80px 40px;
+        }
+
+        .colors-title {
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #3d3d3d;
+            font-weight: 500;
+            font-family: "pacaembu", sans-serif;
+            margin-bottom: 48px;
+        }
+
+        .colors-layout {
+            display: flex;
+            gap: 80px;
+        }
+
+        .colors-categories {
+            width: 200px;
+            flex-shrink: 0;
+        }
+
+        .category-label {
+            font-family: "pacaembu", sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #3d3d3d;
+            cursor: pointer;
+            padding: 16px 0;
+            border-left: 3px solid transparent;
+            padding-left: 12px;
+            margin-left: -12px;
+            transition: all 0.3s ease;
+        }
+
+        .category-label:hover {
+            color: #272727;
+        }
+
+        .category-label.active {
+            color: #272727;
+            border-left-color: #ff8f1f;
+        }
+
+        .category-divider {
+            height: 1px;
+            background-color: #e1dcd6;
+            margin: 0;
+        }
+
+        .colors-grid {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        /* Primary Swatches Row */
+        .primary-swatches {
+            display: flex;
+            gap: 0;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .primary-swatch-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 16px;
+        }
+
+        .primary-swatch-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 12px;
+        }
+
+        .primary-swatch-name {
+            font-family: "pacaembu", sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            color: #272727;
+            margin-bottom: 4px;
+            text-align: center;
+        }
+
+        .primary-swatch-hex {
+            font-family: "pacaembu", sans-serif;
+            font-size: 11px;
+            font-weight: 400;
+            color: #3d3d3d;
+            text-align: center;
+        }
+
+        /* Divider between sections */
+        .colors-divider {
+            height: 1px;
+            background-color: #e1dcd6;
+            margin: 40px 0;
+        }
+
+        /* Shade Columns Section */
+        .shade-columns-container {
+            display: flex;
+            gap: 0;
+            align-items: stretch;
+            margin-top: 0;
+        }
+
+        .shade-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 16px;
+        }
+
+        .shades-stack {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .shade-swatch {
+            flex: 1;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding-left: 8px;
+            border: none;
+            border-radius: 0;
+            min-height: 48px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .shade-number {
+            font-family: "pacaembu", sans-serif;
+            font-size: 10px;
+            font-weight: 400;
+            position: absolute;
+            opacity: 1;
+            transition: opacity 0.2s ease;
+        }
+
+        .shade-number.light-text {
+            color: #ffffff;
+        }
+
+        .shade-number.dark-text {
+            color: #272727;
+        }
+
+        .shade-hex {
+            font-family: "pacaembu", sans-serif;
+            font-size: 10px;
+            font-weight: 400;
+            position: absolute;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .shade-hex.light-text {
+            color: #ffffff;
+        }
+
+        .shade-hex.dark-text {
+            color: #272727;
+        }
+
+        .shade-swatch:hover .shade-number {
+            opacity: 0;
+        }
+
+        .shade-swatch:hover .shade-hex {
+            opacity: 1;
+        }
+
+        /* Toast Notification */
+        .color-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #272727;
+            color: #ffffff;
+            font-family: "pacaembu", sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            padding: 8px 16px;
+            border-radius: 2px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .color-toast.show {
+            opacity: 1;
+        }
+
+        /* Typography Content */
+        .typography-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 60px;
+        }
+
+        .type-example {
+            margin-bottom: 48px;
+        }
+
+        .type-sample {
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .type-label {
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #3d3d3d;
+            font-weight: 500;
+            font-family: "pacaembu", sans-serif;
+        }
+
+        .h1-pacaembu {
+            font-family: "pacaembu", sans-serif;
+            font-size: 70px;
+            font-weight: 400;
+        }
+
+        .h2-pacaembu {
+            font-family: "pacaembu", sans-serif;
+            font-size: 64px;
+            font-weight: 400;
+        }
+
+        .h3-pacaembu {
+            font-family: "pacaembu", sans-serif;
+            font-size: 40px;
+            font-weight: 400;
+        }
+
+        .h4-pacaembu {
+            font-family: "pacaembu", sans-serif;
+            font-size: 24px;
+            font-weight: 400;
+        }
+
+        .body1 {
+            font-family: "pacaembu", sans-serif;
+            font-size: 24px;
+            font-weight: 400;
+        }
+
+        .label1 {
+            font-family: "pacaembu", sans-serif;
+            font-size: 24px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+
+        .h1-redaction {
+            font-family: "redaction-10", serif;
+            font-size: 75px;
+            font-weight: 400;
+        }
+
+        .h2-redaction {
+            font-family: "redaction-10", serif;
+            font-size: 68px;
+            font-weight: 400;
+        }
+
+        /* Buttons Content */
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .button {
+            padding: 16px 32px;
+            border: none;
+            cursor: pointer;
+            font-family: "pacaembu", sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            margin-bottom: 24px;
+        }
+
+        .button-primary {
+            background-color: #ff8f1f;
+            color: #272727;
+            border: 1px solid #ff8f1f;
+        }
+
+        .button-primary:hover {
+            opacity: 0.9;
+        }
+
+        .button-secondary {
+            background-color: #272727;
+            color: #ffffff;
+            border: 1px solid #272727;
+        }
+
+        .button-secondary:hover {
+            opacity: 0.9;
+        }
+
+        .button-ghost {
+            background-color: transparent;
+            color: #272727;
+            border: 1px solid #272727;
+        }
+
+        .button-ghost:hover {
+            background-color: rgba(39, 39, 39, 0.05);
+        }
+
+        .button-label {
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #3d3d3d;
+            font-weight: 500;
+            font-family: "pacaembu", sans-serif;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 0 24px;
+            }
+
+            .hero {
+                padding: 80px 24px;
+            }
+
+            .hero-title {
+                font-size: 48px;
+            }
+
+            .card {
+                min-width: 320px;
+                padding: 24px;
+            }
+
+            .content-area {
+                padding: 60px 24px;
+            }
+
+            .colors-grid {
+                flex-direction: column;
+            }
+
+            .color-swatch {
+                min-width: 100%;
+            }
+
+            .typography-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .buttons-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-wrapper">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <svg width="102" height="29" viewBox="0 0 102 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0.073086 22.7636L2.28028 10.0607H0L0.540836 6.96526L2.82112 6.95066L3.02576 5.37375C3.27913 3.68977 3.96613 2.37081 5.08679 1.41688C6.20744 0.45321 7.63505 -0.0188898 9.36963 0.000578258C9.96406 0.0200463 10.7095 0.122253 11.6061 0.3072L11.2406 3.59243C10.7729 3.47562 10.3685 3.41722 10.0274 3.41722C9.29654 3.40748 8.668 3.59243 8.14178 3.97206C7.62531 4.35168 7.30373 4.92112 7.17705 5.68038L6.95779 6.96526H10.0128L9.47195 10.0607H6.43157L4.22437 22.7636H0.073086Z" fill="#272727"/>
+                        <path d="M17.8125 21.1283C16.6431 22.4423 15.1912 23.0848 13.4566 23.0556C11.9364 23.0361 10.7865 22.491 10.0069 21.4203C9.22735 20.3495 8.92526 18.9381 9.10067 17.186L10.8109 6.96526H14.9329L13.1935 17.2298C13.1545 17.551 13.1496 17.8528 13.1789 18.135C13.2763 19.1084 13.8172 19.6097 14.8014 19.6389C16.0779 19.6779 17.1353 19.1863 17.9733 18.1642L19.9466 6.96526H24.0979L21.3499 22.7636H17.5056L17.8125 21.1283Z" fill="#272727"/>
+                        <path d="M30.1366 23.0556C28.7528 23.0459 27.525 22.71 26.453 22.0481C25.3909 21.3765 24.5967 20.4615 24.0704 19.3031C23.5442 18.135 23.3396 16.8502 23.4565 15.4485L23.5004 14.8644C23.6465 13.3264 24.0948 11.915 24.8451 10.6301C25.5955 9.34523 26.5602 8.35723 27.7394 7.66611C28.9185 6.96526 30.2243 6.63431 31.6568 6.67324C33.6934 6.71218 35.2331 7.4617 36.2758 8.9218C37.3282 10.3722 37.7278 12.2119 37.4744 14.441L37.2405 16.2369H27.5493C27.5104 17.259 27.7588 18.0766 28.2948 18.6899C28.8308 19.3031 29.5616 19.6195 30.4874 19.6389C31.9881 19.6779 33.3036 19.0987 34.434 17.9014L36.3197 20.2376C35.7252 21.1331 34.8677 21.834 33.747 22.3401C32.6264 22.8366 31.4229 23.0751 30.1366 23.0556ZM31.4521 10.0753C30.692 10.0558 30.0148 10.2943 29.4203 10.7907C28.8356 11.2872 28.3094 12.1486 27.8417 13.3751H33.5131L33.6009 12.9955C33.6593 12.6061 33.6642 12.2362 33.6155 11.8858C33.518 11.3212 33.2793 10.8832 32.8992 10.5717C32.5192 10.2505 32.0368 10.085 31.4521 10.0753Z" fill="#272727"/>
+                        <path d="M38.2099 14.8498C38.5023 12.4066 39.2965 10.4257 40.5926 8.9072C41.8984 7.37896 43.5404 6.62944 45.5185 6.65864C47.2044 6.69758 48.4615 7.30595 49.2898 8.48377L49.8306 6.95066L53.6165 6.96526L51.0292 22.2233C50.7466 24.3259 49.8501 25.9904 48.3397 27.2169C46.8292 28.4434 44.9582 29.0371 42.7267 28.9982C41.6352 28.9787 40.5926 28.7403 39.5986 28.2828C38.6046 27.835 37.7861 27.2169 37.1429 26.4284L39.1893 23.917C40.1053 25.0754 41.2552 25.674 42.639 25.713C43.7109 25.7519 44.6269 25.4696 45.387 24.8661C46.1471 24.2723 46.6636 23.4303 46.9364 22.3401L47.1703 21.3911C46.0204 22.5397 44.7292 23.0945 43.2967 23.0556C41.7571 23.0361 40.5341 22.4667 39.6278 21.3473C38.7216 20.2181 38.2246 18.7532 38.1369 16.9524C38.1076 16.3586 38.132 15.6577 38.2099 14.8498ZM42.2589 16.5727C42.2589 17.4877 42.4489 18.2227 42.829 18.7775C43.2188 19.3226 43.7791 19.6097 44.51 19.6389C45.6306 19.6779 46.6246 19.2009 47.4919 18.208L48.7197 11.5208C48.3007 10.6058 47.526 10.1288 46.3956 10.0899C45.3431 10.0607 44.4515 10.4841 43.7206 11.3602C42.9898 12.2362 42.5318 13.3994 42.3466 14.8498C42.2784 15.5604 42.2492 16.1347 42.2589 16.5727Z" fill="#272727"/>
+                        <path d="M61.3946 6.67324C62.7881 6.69271 63.9867 7.05287 64.9904 7.75372C66.0039 8.44483 66.7445 9.40363 67.2122 10.6301C67.6897 11.8469 67.8603 13.1999 67.7238 14.6892C67.4997 17.2006 66.6227 19.235 65.0927 20.7924C63.5725 22.3401 61.6918 23.0945 59.4505 23.0556C58.0765 23.0361 56.8876 22.6857 55.8839 22.0043C54.8802 21.3132 54.1396 20.3593 53.6621 19.1425C53.1846 17.9258 53.0141 16.5825 53.1505 15.1126C53.4038 12.5039 54.2906 10.4306 55.8108 8.8926C57.331 7.35463 59.1923 6.61484 61.3946 6.67324ZM57.2287 16.6165C57.2482 17.551 57.4674 18.2908 57.8865 18.8359C58.3055 19.3713 58.895 19.6487 59.6551 19.6682C60.922 19.7071 61.9159 19.1279 62.637 17.9306C63.3582 16.7236 63.6944 15.1418 63.6456 13.1853C63.6067 12.2508 63.3777 11.5062 62.9586 10.9513C62.5493 10.3868 61.9598 10.0947 61.1899 10.0753C59.9621 10.0363 58.9779 10.6155 58.2373 11.8128C57.5064 13.0004 57.1702 14.6016 57.2287 16.6165Z" fill="#272727"/>
+                        <path d="M81.1728 21.1283C80.0035 22.4423 78.5515 23.0848 76.8169 23.0556C75.2967 23.0361 74.1468 22.491 73.3672 21.4203C72.5877 20.3495 72.2856 18.9381 72.461 17.186L74.1712 6.96526H78.2932L76.5538 17.2298C76.5148 17.551 76.5099 17.8528 76.5392 18.135C76.6366 19.1084 77.1775 19.6097 78.1617 19.6389C79.4383 19.6779 80.4956 19.1863 81.3336 18.1642L83.3069 6.96526H87.4582L84.7102 22.7636H80.8659L81.1728 21.1283Z" fill="#272727"/>
+                        <path d="M94.0482 11.6522L97.3663 6.96526H102L96.2701 14.9082L99.4712 22.7636H95.2907L93.3466 17.8284L89.8531 22.7636H85.1902L91.154 14.4994L88.099 6.96526H92.2796L94.0482 11.6522Z" fill="#272727"/>
+                    </svg>
+                </div>
+                <a href="https://website-lemon-ten-25.vercel.app/contact" class="nav-link">LET'S CHAT</a>
+            </div>
+            <div class="nav-divider"></div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-eyebrow">Fuego UX — Brand Guidelines</div>
+        <h1 class="hero-title">Design System</h1>
+        <div class="hero-divider"></div>
+    </div>
+
+    <!-- Cards Row -->
+    <div class="cards-container">
+        <div class="cards-row">
+            <div class="card" data-card="0">
+                <div class="card-number">01</div>
+                <div class="card-center">
+                    <div class="card-illustration">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="25" cy="50" r="15"/>
+                            <circle cx="50" cy="50" r="15"/>
+                            <circle cx="75" cy="50" r="15"/>
+                        </svg>
+                    </div>
+                    <div class="card-title">Colors</div>
+                </div>
+                <button class="card-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#ff8f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="card" data-card="1">
+                <div class="card-number">02</div>
+                <div class="card-center">
+                    <div class="card-illustration">
+                        <svg viewBox="0 0 100 100">
+                            <text x="50" y="60" text-anchor="middle" font-size="40" fill="none" stroke="currentColor">Aa</text>
+                        </svg>
+                    </div>
+                    <div class="card-title">Typography</div>
+                </div>
+                <button class="card-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#ff8f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="card" data-card="2">
+                <div class="card-number">03</div>
+                <div class="card-center">
+                    <div class="card-illustration">
+                        <svg viewBox="0 0 100 100">
+                            <rect x="20" y="30" width="60" height="40" rx="4"/>
+                            <line x1="35" y1="55" x2="65" y2="55"/>
+                        </svg>
+                    </div>
+                    <div class="card-title">Buttons</div>
+                </div>
+                <button class="card-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#ff8f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="card">
+                <div class="card-number">04</div>
+                <div class="card-center">
+                    <div class="card-illustration">
+                        <svg viewBox="0 0 100 100">
+                            <line x1="20" y1="30" x2="80" y2="30"/>
+                            <line x1="20" y1="50" x2="80" y2="50"/>
+                            <line x1="20" y1="70" x2="80" y2="70"/>
+                        </svg>
+                    </div>
+                    <div class="card-title">Navigation</div>
+                </div>
+                <button class="card-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#ff8f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="card">
+                <div class="card-number">05</div>
+                <div class="card-center">
+                    <div class="card-illustration">
+                        <svg viewBox="0 0 100 100">
+                            <path d="M50 20 L60 40 L80 45 L65 60 L70 80 L50 70 L30 80 L35 60 L20 45 L40 40 Z"/>
+                        </svg>
+                    </div>
+                    <div class="card-title">Logos</div>
+                </div>
+                <button class="card-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#ff8f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="card">
+                <div class="card-number">06</div>
+                <div class="card-center">
+                    <div class="card-illustration">
+                        <svg viewBox="0 0 100 100">
+                            <rect x="20" y="25" width="15" height="15"/>
+                            <rect x="42" y="25" width="15" height="15"/>
+                            <rect x="64" y="25" width="15" height="15"/>
+                            <rect x="20" y="47" width="15" height="15"/>
+                            <rect x="42" y="47" width="15" height="15"/>
+                            <rect x="64" y="47" width="15" height="15"/>
+                            <rect x="20" y="69" width="15" height="15"/>
+                            <rect x="42" y="69" width="15" height="15"/>
+                            <rect x="64" y="69" width="15" height="15"/>
+                        </svg>
+                    </div>
+                    <div class="card-title">Iconography</div>
+                </div>
+                <button class="card-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#ff8f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="card">
+                <div class="card-number">07</div>
+                <div class="card-center">
+                    <div class="card-illustration">
+                        <svg viewBox="0 0 100 100">
+                            <line x1="25" y1="20" x2="25" y2="80"/>
+                            <line x1="50" y1="20" x2="50" y2="80"/>
+                            <line x1="75" y1="20" x2="75" y2="80"/>
+                            <line x1="20" y1="35" x2="80" y2="35"/>
+                            <line x1="20" y1="50" x2="80" y2="50"/>
+                            <line x1="20" y1="65" x2="80" y2="65"/>
+                        </svg>
+                    </div>
+                    <div class="card-title">Grid</div>
+                </div>
+                <button class="card-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#ff8f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content-area">
+        <!-- Colors Content -->
+        <div class="content-section" data-content="0">
+            <div class="colors-content">
+                <div class="colors-title">Color Palette</div>
+
+                <div class="colors-layout">
+                    <!-- Left Column: Categories -->
+                    <div class="colors-categories">
+                        <div class="category-label active" data-category="all">All Colors</div>
+                        <div class="category-divider"></div>
+                        <div class="category-label" data-category="primary">Primary</div>
+                        <div class="category-divider"></div>
+                        <div class="category-label" data-category="neutrals">Neutrals</div>
+                        <div class="category-divider"></div>
+                        <div class="category-label" data-category="grays">Grays</div>
+                    </div>
+
+                    <!-- Right Column: Colors -->
+                    <div class="colors-grid">
+                        <!-- Part 1: Primary Swatches Row -->
+                        <div class="primary-swatches">
+                            <div class="primary-swatch-item">
+                                <div class="primary-swatch-circle" style="background-color: #ff8f1f;"></div>
+                                <div class="primary-swatch-name">Orange</div>
+                                <div class="primary-swatch-hex">#ff8f1f</div>
+                            </div>
+                            <div class="primary-swatch-item">
+                                <div class="primary-swatch-circle" style="background-color: #f3eee8; border: 1px solid #e1dcd6;"></div>
+                                <div class="primary-swatch-name">Beige</div>
+                                <div class="primary-swatch-hex">#f3eee8</div>
+                            </div>
+                            <div class="primary-swatch-item">
+                                <div class="primary-swatch-circle" style="background-color: #e1dcd6;"></div>
+                                <div class="primary-swatch-name">Dark Beige</div>
+                                <div class="primary-swatch-hex">#e1dcd6</div>
+                            </div>
+                            <div class="primary-swatch-item">
+                                <div class="primary-swatch-circle" style="background-color: #272727;"></div>
+                                <div class="primary-swatch-name">Dark Gray</div>
+                                <div class="primary-swatch-hex">#272727</div>
+                            </div>
+                            <div class="primary-swatch-item">
+                                <div class="primary-swatch-circle" style="background-color: #3d3d3d;"></div>
+                                <div class="primary-swatch-name">Light Gray</div>
+                                <div class="primary-swatch-hex">#3d3d3d</div>
+                            </div>
+                        </div>
+
+                        <!-- Divider -->
+                        <div class="colors-divider"></div>
+
+                        <!-- Part 2: Shade Columns -->
+                        <!-- Shade Columns -->
+                        <div class="shade-columns-container">
+                            <!-- Orange Column -->
+                            <div class="shade-column" data-category="primary all">
+                                <div class="shades-stack">
+                                    <div class="shade-swatch" style="background-color: #FFF3E5;"><span class="shade-number dark-text">50</span><span class="shade-hex dark-text">#FFF3E5</span></div>
+                                    <div class="shade-swatch" style="background-color: #FFD9A8;"><span class="shade-number dark-text">100</span><span class="shade-hex dark-text">#FFD9A8</span></div>
+                                    <div class="shade-swatch" style="background-color: #FFB96B;"><span class="shade-number dark-text">200</span><span class="shade-hex dark-text">#FFB96B</span></div>
+                                    <div class="shade-swatch" style="background-color: #FFA040;"><span class="shade-number dark-text">300</span><span class="shade-hex dark-text">#FFA040</span></div>
+                                    <div class="shade-swatch" style="background-color: #FF8F1F;"><span class="shade-number light-text">400</span><span class="shade-hex light-text">#FF8F1F</span></div>
+                                    <div class="shade-swatch" style="background-color: #E07000;"><span class="shade-number light-text">500</span><span class="shade-hex light-text">#E07000</span></div>
+                                    <div class="shade-swatch" style="background-color: #B85500;"><span class="shade-number light-text">600</span><span class="shade-hex light-text">#B85500</span></div>
+                                    <div class="shade-swatch" style="background-color: #8A3D00;"><span class="shade-number light-text">700</span><span class="shade-hex light-text">#8A3D00</span></div>
+                                    <div class="shade-swatch" style="background-color: #5C2800;"><span class="shade-number light-text">800</span><span class="shade-hex light-text">#5C2800</span></div>
+                                </div>
+                            </div>
+
+                            <!-- Beige Column -->
+                            <div class="shade-column" data-category="neutrals all">
+                                <div class="shades-stack">
+                                    <div class="shade-swatch" style="background-color: #FDFCFB;"><span class="shade-number dark-text">50</span><span class="shade-hex dark-text">#FDFCFB</span></div>
+                                    <div class="shade-swatch" style="background-color: #F8F5F1;"><span class="shade-number dark-text">100</span><span class="shade-hex dark-text">#F8F5F1</span></div>
+                                    <div class="shade-swatch" style="background-color: #F3EEE8;"><span class="shade-number dark-text">200</span><span class="shade-hex dark-text">#F3EEE8</span></div>
+                                    <div class="shade-swatch" style="background-color: #E3D9CE;"><span class="shade-number dark-text">300</span><span class="shade-hex dark-text">#E3D9CE</span></div>
+                                    <div class="shade-swatch" style="background-color: #CFC3B5;"><span class="shade-number dark-text">400</span><span class="shade-hex dark-text">#CFC3B5</span></div>
+                                    <div class="shade-swatch" style="background-color: #B3A497;"><span class="shade-number dark-text">500</span><span class="shade-hex dark-text">#B3A497</span></div>
+                                    <div class="shade-swatch" style="background-color: #8E8176;"><span class="shade-number light-text">600</span><span class="shade-hex light-text">#8E8176</span></div>
+                                    <div class="shade-swatch" style="background-color: #635A51;"><span class="shade-number light-text">700</span><span class="shade-hex light-text">#635A51</span></div>
+                                    <div class="shade-swatch" style="background-color: #3D3530;"><span class="shade-number light-text">800</span><span class="shade-hex light-text">#3D3530</span></div>
+                                </div>
+                            </div>
+
+                            <!-- Dark Beige Column -->
+                            <div class="shade-column" data-category="neutrals all">
+                                <div class="shades-stack">
+                                    <div class="shade-swatch" style="background-color: #F7F6F4;"><span class="shade-number dark-text">50</span><span class="shade-hex dark-text">#F7F6F4</span></div>
+                                    <div class="shade-swatch" style="background-color: #F0EDE9;"><span class="shade-number dark-text">100</span><span class="shade-hex dark-text">#F0EDE9</span></div>
+                                    <div class="shade-swatch" style="background-color: #EAE5DF;"><span class="shade-number dark-text">200</span><span class="shade-hex dark-text">#EAE5DF</span></div>
+                                    <div class="shade-swatch" style="background-color: #E5DFD8;"><span class="shade-number dark-text">300</span><span class="shade-hex dark-text">#E5DFD8</span></div>
+                                    <div class="shade-swatch" style="background-color: #E1DCD6;"><span class="shade-number dark-text">400</span><span class="shade-hex dark-text">#E1DCD6</span></div>
+                                    <div class="shade-swatch" style="background-color: #C9C3BC;"><span class="shade-number dark-text">500</span><span class="shade-hex dark-text">#C9C3BC</span></div>
+                                    <div class="shade-swatch" style="background-color: #A8A29B;"><span class="shade-number dark-text">600</span><span class="shade-hex dark-text">#A8A29B</span></div>
+                                    <div class="shade-swatch" style="background-color: #7E7971;"><span class="shade-number light-text">700</span><span class="shade-hex light-text">#7E7971</span></div>
+                                    <div class="shade-swatch" style="background-color: #524E49;"><span class="shade-number light-text">800</span><span class="shade-hex light-text">#524E49</span></div>
+                                </div>
+                            </div>
+
+                            <!-- Dark Gray Column -->
+                            <div class="shade-column" data-category="grays all">
+                                <div class="shades-stack">
+                                    <div class="shade-swatch" style="background-color: #F5F5F5;"><span class="shade-number dark-text">50</span><span class="shade-hex dark-text">#F5F5F5</span></div>
+                                    <div class="shade-swatch" style="background-color: #E0E0E0;"><span class="shade-number dark-text">100</span><span class="shade-hex dark-text">#E0E0E0</span></div>
+                                    <div class="shade-swatch" style="background-color: #BDBDBD;"><span class="shade-number dark-text">200</span><span class="shade-hex dark-text">#BDBDBD</span></div>
+                                    <div class="shade-swatch" style="background-color: #9E9E9E;"><span class="shade-number dark-text">300</span><span class="shade-hex dark-text">#9E9E9E</span></div>
+                                    <div class="shade-swatch" style="background-color: #757575;"><span class="shade-number light-text">400</span><span class="shade-hex light-text">#757575</span></div>
+                                    <div class="shade-swatch" style="background-color: #616161;"><span class="shade-number light-text">500</span><span class="shade-hex light-text">#616161</span></div>
+                                    <div class="shade-swatch" style="background-color: #4A4A4A;"><span class="shade-number light-text">600</span><span class="shade-hex light-text">#4A4A4A</span></div>
+                                    <div class="shade-swatch" style="background-color: #3D3D3D;"><span class="shade-number light-text">700</span><span class="shade-hex light-text">#3D3D3D</span></div>
+                                    <div class="shade-swatch" style="background-color: #272727;"><span class="shade-number light-text">800</span><span class="shade-hex light-text">#272727</span></div>
+                                </div>
+                            </div>
+
+                            <!-- Light Gray Column -->
+                            <div class="shade-column" data-category="grays all">
+                                <div class="shades-stack">
+                                    <div class="shade-swatch" style="background-color: #F5F5F5;"><span class="shade-number dark-text">50</span><span class="shade-hex dark-text">#F5F5F5</span></div>
+                                    <div class="shade-swatch" style="background-color: #E0E0E0;"><span class="shade-number dark-text">100</span><span class="shade-hex dark-text">#E0E0E0</span></div>
+                                    <div class="shade-swatch" style="background-color: #BDBDBD;"><span class="shade-number dark-text">200</span><span class="shade-hex dark-text">#BDBDBD</span></div>
+                                    <div class="shade-swatch" style="background-color: #9E9E9E;"><span class="shade-number dark-text">300</span><span class="shade-hex dark-text">#9E9E9E</span></div>
+                                    <div class="shade-swatch" style="background-color: #757575;"><span class="shade-number light-text">400</span><span class="shade-hex light-text">#757575</span></div>
+                                    <div class="shade-swatch" style="background-color: #616161;"><span class="shade-number light-text">500</span><span class="shade-hex light-text">#616161</span></div>
+                                    <div class="shade-swatch" style="background-color: #4A4A4A;"><span class="shade-number light-text">600</span><span class="shade-hex light-text">#4A4A4A</span></div>
+                                    <div class="shade-swatch" style="background-color: #3D3D3D;"><span class="shade-number light-text">700</span><span class="shade-hex light-text">#3D3D3D</span></div>
+                                    <div class="shade-swatch" style="background-color: #272727;"><span class="shade-number light-text">800</span><span class="shade-hex light-text">#272727</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Typography Content -->
+        <div class="content-section" data-content="1">
+            <div class="typography-grid">
+                <div>
+                    <div class="type-example">
+                        <div class="type-sample h1-pacaembu">The quick brown fox</div>
+                        <div class="type-label">Pacaembu H1 — 70px</div>
+                    </div>
+                    <div class="type-example">
+                        <div class="type-sample h2-pacaembu">The quick brown fox</div>
+                        <div class="type-label">Pacaembu H2 — 64px</div>
+                    </div>
+                    <div class="type-example">
+                        <div class="type-sample h3-pacaembu">The quick brown fox</div>
+                        <div class="type-label">Pacaembu H3 — 40px</div>
+                    </div>
+                    <div class="type-example">
+                        <div class="type-sample h4-pacaembu">The quick brown fox</div>
+                        <div class="type-label">Pacaembu H4 — 24px</div>
+                    </div>
+                    <div class="type-example">
+                        <div class="type-sample body1">The quick brown fox jumps over the lazy dog.</div>
+                        <div class="type-label">Body1 — 24px</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="type-example">
+                        <div class="type-sample h1-redaction">Design System</div>
+                        <div class="type-label">Redaction-10 H1 — 75px</div>
+                    </div>
+                    <div class="type-example">
+                        <div class="type-sample h2-redaction">Brand Guidelines</div>
+                        <div class="type-label">Redaction-10 H2 — 68px</div>
+                    </div>
+                    <div class="type-example">
+                        <div class="type-sample label1">Component Library</div>
+                        <div class="type-label">Label1 — 24px</div>
+                    </div>
+                    <div class="type-example">
+                        <div class="type-sample button1">Primary Button</div>
+                        <div class="type-label">Button1 — 14px</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buttons Content -->
+        <div class="content-section" data-content="2">
+            <div class="buttons-grid">
+                <div class="button-group">
+                    <button class="button button-primary">Get Started</button>
+                    <div class="button-label">Primary</div>
+                </div>
+                <div class="button-group">
+                    <button class="button button-secondary">Learn More</button>
+                    <div class="button-label">Secondary</div>
+                </div>
+                <div class="button-group">
+                    <button class="button button-ghost">Explore</button>
+                    <div class="button-label">Ghost</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="color-toast"></div>
+
+    <script>
+        const cards = document.querySelectorAll('.card');
+        const contentSections = document.querySelectorAll('.content-section');
+        const contentArea = document.querySelector('.content-area');
+        let selectedCardIndex = null;
+
+        cards.forEach((card, index) => {
+            card.addEventListener('click', () => {
+                // If clicking the already selected card, deselect it
+                if (selectedCardIndex === index) {
+                    card.classList.remove('active');
+                    contentSections[index].classList.remove('active');
+                    contentArea.classList.remove('active');
+                    selectedCardIndex = null;
+                } else {
+                    // Deselect previous card if any
+                    if (selectedCardIndex !== null) {
+                        cards[selectedCardIndex].classList.remove('active');
+                        contentSections[selectedCardIndex].classList.remove('active');
+                    }
+
+                    // Select new card
+                    card.classList.add('active');
+                    contentSections[index].classList.add('active');
+                    contentArea.classList.add('active');
+                    selectedCardIndex = index;
+
+                    // Scroll content area into view smoothly
+                    contentArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            });
+        });
+
+        // Color category filtering
+        const categoryLabels = document.querySelectorAll('.category-label');
+        const shadeColumns = document.querySelectorAll('.shade-column');
+
+        categoryLabels.forEach(label => {
+            label.addEventListener('click', () => {
+                const selectedCategory = label.getAttribute('data-category');
+
+                // Update active label
+                categoryLabels.forEach(l => l.classList.remove('active'));
+                label.classList.add('active');
+
+                // Filter colors
+                shadeColumns.forEach(column => {
+                    const categories = column.getAttribute('data-category').split(' ');
+                    if (categories.includes(selectedCategory)) {
+                        column.classList.remove('hidden');
+                    } else {
+                        column.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Click-to-copy hex code from shade swatches
+        const shadeSwatches = document.querySelectorAll('.shade-swatch');
+        const toast = document.querySelector('.color-toast');
+        let toastTimeout;
+
+        shadeSwatches.forEach(swatch => {
+            swatch.addEventListener('click', () => {
+                const hexSpan = swatch.querySelector('.shade-hex');
+                if (hexSpan) {
+                    const hexCode = hexSpan.textContent;
+
+                    // Copy to clipboard
+                    navigator.clipboard.writeText(hexCode).then(() => {
+                        // Show toast
+                        toast.textContent = `Copied ${hexCode}`;
+                        toast.classList.add('show');
+
+                        // Clear existing timeout
+                        if (toastTimeout) {
+                            clearTimeout(toastTimeout);
+                        }
+
+                        // Hide toast after 2 seconds
+                        toastTimeout = setTimeout(() => {
+                            toast.classList.remove('show');
+                        }, 2000);
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
